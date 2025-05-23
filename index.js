@@ -25,6 +25,7 @@ async function run() {
 
     const database = client.db("HobbyHub");
     const usersCollection = database.collection("users");
+    const groupsCollection = database.collection("groups");
 
     app.post("/users", async (req, res) => {
       const data = req.body;
