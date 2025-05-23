@@ -29,9 +29,9 @@ async function run() {
 
     app.post("/users", async (req, res) => {
       const data = req.body;
-      console.log("after db data", data);
+      // console.log("after db data", data);
       const result = await usersCollection.insertOne(data);
-      console.log(result);
+      // console.log(result);
       res.send(result);
     });
 
