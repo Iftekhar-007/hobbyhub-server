@@ -40,6 +40,17 @@ async function run() {
       res.send(result);
     });
 
+    app.post("/groups", async (req, res) => {
+      const data = req.body;
+      const result = await groupsCollection.insertOne(data);
+      res.send(result);
+    });
+
+    app.get("/groups", async (req, res) => {
+      const result = await groupsCollection.find().toArray();
+      res.send(result);
+    });
+
     await client.connect();
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
