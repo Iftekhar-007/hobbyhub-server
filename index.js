@@ -59,6 +59,17 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/groups-by-email", async (req, res) => {
+      const email = req.query.email;
+      if (!email) {
+        return res.status(400).send({ error: "Email query param missing" });
+      }
+
+      const query = { email: email };
+      const result = await groupsCollection.find(query).toArray();
+      res.send(result);
+    });
+
     await client.connect();
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
