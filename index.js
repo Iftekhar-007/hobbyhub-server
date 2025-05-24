@@ -8,7 +8,7 @@ app.use(express.json());
 
 // name : HobbyHub
 // pass: HobbyHub
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const uri =
   "mongodb+srv://HobbyHub:HobbyHub@iftekharbases.ulu3uwc.mongodb.net/?retryWrites=true&w=majority&appName=IftekharBases";
 
@@ -48,6 +48,14 @@ async function run() {
 
     app.get("/groups", async (req, res) => {
       const result = await groupsCollection.find().toArray();
+      res.send(result);
+    });
+
+    app.get("/groups/:id", async (req, res) => {
+      const id = req.params.id;
+      console.log(id);
+      const query = { _id: new ObjectId(id) };
+      const result = await groupsCollection.findOne(query);
       res.send(result);
     });
 
